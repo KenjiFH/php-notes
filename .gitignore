@@ -1,0 +1,7 @@
+cat <<'EOF' > .gitignore
+/vendor/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+EOF
