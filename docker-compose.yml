@@ -1,0 +1,25 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - notes_data:/data
+    environment:
+      PHP_NOTES_DB: /data/notes.sqlite
+    restart: unless-stopped
+
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - notes_data:/data
+    profiles:
+      - test
+    command: ["sh", "-c", "php tests/smoke.php && ./vendor/bin/phpunit tests"]
+
+volumes:
+  notes_data:
